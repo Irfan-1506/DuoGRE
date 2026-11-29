@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>duogre — Barron's 333 High-Frequency Words</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Top Stats Header (visible when sidebars collapse) -->
+  <header class="mobile-top-bar" id="mobile-top-bar">
+    <div class="mobile-brand" onclick="switchTab('learn')">
+      <img src="logo.png" alt="duogre owl" width="30" height="30" style="border-radius:8px;" />
+      <span>duogre</span>
+    </div>
+    <div class="mobile-stats">
+      <span class="m-stat" title="Streak">🔥 <b id="m-stat-streak">1</b></span>
+      <span class="m-stat" title="Total XP">💎 <b id="m-stat-xp">0</b></span>
+      <span class="m-stat" title="Hearts">❤️ <b id="m-stat-hearts">5</b></span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="left-sidebar">
+      <div class="brand-logo" onclick="switchTab('learn')">
+        <img src="logo.png" class="owl-logo" alt="duogre owl" width="40" height="40" style="border-radius:10px;" />
+        <span class="brand-text">duogre</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary">
+        <button class="nav-item active" data-tab="learn" onclick="switchTab('learn')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">LEARN</span>
+        </button>
+        <button class="nav-item" data-tab="practice" onclick="switchTab('practice')">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">PRACTICE</span>
+        </button>
+        <button class="nav-item" data-tab="quests" onclick="switchTab('quests')">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">QUESTS</span>
+        </button>
+        <button class="nav-item" data-tab="wordbank" onclick="switchTab('wordbank')">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">WORD BANK</span>
+        </button>
+        <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">PROFILE</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Center Main View -->
+    <main class="main-column">
+      <div id="main-content"></div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar" id="right-sidebar">
+      <div class="stats-bar">
+        <div class="stat-pill" title="Daily Streak">
+          <span class="stat-emoji">🔥</span>
+          <span id="stat-streak">1</span>
+        </div>
+        <div class="stat-pill" title="Total XP">
+          <span class="stat-emoji">💎</span>
+          <span id="stat-xp">0</span>
+        </div>
+        <div class="stat-pill" title="Hearts">
+          <span class="stat-emoji">❤️</span>
+          <span id="stat-hearts">5</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="card-header-row">
+          <h3>Daily Quests</h3>
+          <button class="link-btn" onclick="switchTab('quests')">VIEW ALL</button>
+        </div>
+        <div id="sidebar-quests"></div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="card-header-row">
+          <h3>GRE 333 Mastery</h3>
+          <span class="badge-navy" id="mastery-pct">0%</span>
+        </div>
+        <p class="muted-text" id="mastery-summary">0 / 333 words mastered • 0 / 67 lessons</p>
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" id="mastery-bar" style="width: 0%"></div>
+        </div>
+        <div class="unlock-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="unlock-all-toggle" onchange="toggleUnlockAll(this.checked)" />
+            <span>Unlock all 67 lessons</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-card promo-card">
+        <h3>Practice Weak Words</h3>
+        <p class="muted-text" id="weak-words-copy">Review words you missed or drill a random 5-word set.</p>
+        <button class="btn-3d btn-primary full-width" onclick="startPracticeSession()">START PRACTICE</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mobile-nav-item active" data-tab="learn" onclick="switchTab('learn')">
+      <span class="m-nav-icon">🏠</span><span>Learn</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="practice" onclick="switchTab('practice')">
+      <span class="m-nav-icon">🎯</span><span>Practice</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="quests" onclick="switchTab('quests')">
+      <span class="m-nav-icon">🏆</span><span>Quests</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="wordbank" onclick="switchTab('wordbank')">
+      <span class="m-nav-icon">📚</span><span>Words</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="profile" onclick="switchTab('profile')">
+      <span class="m-nav-icon">👤</span><span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- Full-Screen Duolingo Lesson Player -->
+  <div id="lesson-overlay" class="lesson-overlay hidden" role="dialog" aria-modal="true" aria-label="Lesson Player">
+    <header class="lesson-header">
+      <button class="close-btn" onclick="confirmExitLesson()" aria-label="Exit Lesson">✕</button>
+      <div class="lesson-progress-track">
+        <div class="lesson-progress-fill" id="lesson-progress-fill" style="width: 0%">
+          <div class="lesson-progress-shine"></div>
+        </div>
+      </div>
+      <div class="lesson-hearts">
+        <span>❤️</span>
+        <span id="lesson-hearts-count">5</span>
+      </div>
+    </header>
+
+    <div class="lesson-body" id="lesson-body"></div>
+
+    <footer class="lesson-footer" id="lesson-footer">
+      <div class="lesson-footer-inner">
+        <div class="feedback-left" id="feedback-left">
+          <button class="btn-3d btn-ghost" id="skip-btn" onclick="skipStep()">SKIP</button>
+        </div>
+        <div class="feedback-right">
+          <button class="btn-3d btn-success" id="check-btn" onclick="handlePrimaryAction()" disabled>CHECK</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Unit Guidebook Modal -->
+  <div id="guidebook-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGuidebook()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="guidebook-kicker">UNIT 1 GUIDEBOOK</div>
+          <h2 id="guidebook-title">Unit Words</h2>
+        </div>
+        <button class="close-btn" onclick="closeGuidebook()" aria-label="Close Guidebook">✕</button>
+      </div>
+      <div class="modal-body" id="guidebook-body"></div>
+    </div>
+  </div>
+
+  <!-- In-App Confirmation Sheet (Replaces native window.confirm so it works everywhere) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="confirm-sheet">
+      <div class="confirm-owl"><img src="logo.png" alt="duogre owl" width="64" height="64" style="border-radius:16px;" /></div>
+      <h2 class="confirm-title" id="confirm-title">Wait, don't go!</h2>
+      <p class="confirm-desc" id="confirm-desc">You'll lose the progress you made in this lesson if you quit now.</p>
+      <div class="confirm-actions">
+        <button class="btn-3d btn-primary full-width" id="confirm-cancel-btn" onclick="closeConfirmModal()">KEEP LEARNING</button>
+        <button class="btn-3d btn-danger full-width" id="confirm-ok-btn">END SESSION</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/words333.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
